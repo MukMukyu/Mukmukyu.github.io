@@ -1,0 +1,483 @@
+/* Nébula Games — hoja de estilos compartida
+   Paleta: #000000 · #502F4C · #70587C · #C8B8DB · #F9F4F5 */
+
+:root {
+  --negro: #000;
+  --ciruela: #502f4c;
+  --violeta: #70587c;
+  --lavanda: #c8b8db;
+  --perla: #f9f4f5;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--perla);
+  background: var(--negro);
+}
+
+a {
+  color: var(--lavanda);
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+.contenedor {
+  width: 1100px;
+  margin-inline: auto;
+}
+
+.seccion {
+  padding: 4rem 0;
+}
+
+.seccion--clara {
+  background: var(--perla);
+  color: var(--negro);
+}
+
+.seccion--ciruela {
+  background: var(--ciruela);
+}
+
+.titulo-seccion {
+  text-align: center;
+}
+
+.subtitulo-seccion {
+  max-width: 60ch;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+  color: var(--lavanda);
+}
+
+.seccion--clara .subtitulo-seccion {
+  color: var(--violeta);
+}
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--negro);
+  border-bottom: 2px solid var(--ciruela);
+}
+
+.cabecera .contenedor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.8rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--perla);
+  text-decoration: none;
+}
+
+.logo__icono {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  background: var(--violeta);
+}
+
+.logo__texto span {
+  color: var(--lavanda);
+}
+
+.nav ul {
+  display: flex;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav a {
+  display: block;
+  padding: 0.45rem 1rem;
+  color: var(--perla);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nav a:hover {
+  background: var(--violeta);
+}
+
+.nav a[aria-current="page"] {
+  background: var(--lavanda);
+  color: var(--negro);
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-block;
+  padding: 0.75rem 1.6rem;
+  border: 2px solid var(--lavanda);
+  background: var(--lavanda);
+  color: var(--negro);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: var(--perla);
+  border-color: var(--perla);
+}
+
+.boton--borde {
+  background: none;
+  color: var(--lavanda);
+}
+
+.boton--borde:hover {
+  background: var(--lavanda);
+  border-color: var(--lavanda);
+  color: var(--negro);
+}
+
+.boton--chico {
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 5rem 0 4.5rem;
+  text-align: center;
+  background: var(--ciruela);
+}
+
+.hero--pagina {
+  padding: 3.5rem 0 3rem;
+}
+
+.hero h1 {
+  font-size: 3.4rem;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--lavanda);
+}
+
+.hero p {
+  max-width: 55ch;
+  margin-inline: auto;
+  font-size: 1.1rem;
+  color: var(--lavanda);
+}
+
+.hero__acciones {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* ---------- Rejillas y tarjetas ---------- */
+.rejilla {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.rejilla:has(.juego) {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.tarjeta,
+.juego,
+.formulario,
+.faq details {
+  border: 2px solid var(--violeta);
+  background: var(--ciruela);
+}
+
+.tarjeta:hover,
+.juego:hover {
+  background: var(--violeta);
+  border-color: var(--lavanda);
+}
+
+.tarjeta {
+  padding: 1.75rem;
+}
+
+.tarjeta p:last-child {
+  margin-bottom: 0;
+}
+
+.seccion--clara .tarjeta {
+  background: #fff;
+  border-color: var(--lavanda);
+  color: var(--ciruela);
+}
+
+.seccion--clara .tarjeta:hover {
+  background: var(--lavanda);
+  border-color: var(--ciruela);
+}
+
+.tarjeta__emoji {
+  font-size: 2rem;
+}
+
+/* ---------- Inicio ---------- */
+.cifras {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+}
+
+.cifras strong {
+  display: block;
+  font-size: 2.4rem;
+  color: var(--lavanda);
+}
+
+.dos-columnas {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  grid-template-columns: 1fr 1fr;
+}
+
+.panel-visual {
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  background: var(--ciruela);
+  border: 2px solid var(--violeta);
+  font-size: 6rem;
+}
+
+/* ---------- Tienda ---------- */
+.juego {
+  display: flex;
+  flex-direction: column;
+}
+
+.juego__portada {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--violeta);
+  font-size: 4rem;
+}
+
+.juego:nth-child(even) .juego__portada {
+  background: var(--negro);
+}
+
+.etiqueta {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.15rem 0.7rem;
+  background: var(--negro);
+  color: var(--lavanda);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.etiqueta--oferta {
+  left: auto;
+  right: 0.75rem;
+  background: var(--perla);
+  color: var(--ciruela);
+}
+
+.juego__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.1rem 1.25rem 1.3rem;
+}
+
+.juego__info h3 {
+  margin-bottom: 0.2rem;
+  font-size: 1.1rem;
+}
+
+.juego__info p {
+  flex: 1;
+  font-size: 0.92rem;
+  color: var(--lavanda);
+}
+
+.juego__pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.precio {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.precio s {
+  margin-right: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--lavanda);
+}
+
+/* ---------- Colaboradores ---------- */
+.persona {
+  text-align: center;
+}
+
+.persona__avatar {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 1rem;
+  border: 3px solid var(--lavanda);
+  background: var(--violeta);
+  font-size: 1.9rem;
+  font-weight: 800;
+}
+
+.persona__rol {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--lavanda);
+}
+
+/* ---------- Soporte ---------- */
+.soporte {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+  grid-template-columns: 1fr 1fr;
+}
+
+.formulario {
+  padding: 2rem;
+}
+
+.campo {
+  margin-bottom: 1.2rem;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.campo small {
+  font-weight: 400;
+  color: var(--lavanda);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--violeta);
+  background: var(--negro);
+  color: var(--perla);
+  font: inherit;
+}
+
+.campo textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--lavanda);
+}
+
+.campo input:user-invalid,
+.campo textarea:user-invalid {
+  border-color: #ff9bb0;
+}
+
+/* Confirmación sin JS: se muestra con :target */
+.aviso {
+  display: none;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-left: 5px solid var(--ciruela);
+  background: var(--lavanda);
+  color: var(--negro);
+  font-weight: 600;
+}
+
+.aviso:target {
+  display: block;
+  scroll-margin-top: 6rem;
+}
+
+.faq details {
+  margin-bottom: 0.8rem;
+}
+
+.faq summary {
+  padding: 0.9rem 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq summary:hover,
+.faq details[open] summary {
+  color: var(--lavanda);
+}
+
+.faq details p {
+  margin: 0;
+  padding: 0 1.1rem 1rem;
+  color: var(--lavanda);
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  padding: 2.5rem 0 2rem;
+  border-top: 2px solid var(--ciruela);
+  text-align: center;
+  color: var(--lavanda);
+  font-size: 0.92rem;
+}
+
+.pie p {
+  margin: 0.2rem 0;
+}

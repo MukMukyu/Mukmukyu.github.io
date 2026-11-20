@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Envía una solicitud de soporte al equipo de Nébula Games.">
+  <title>Soporte | Nébula Games</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <nav class="nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="tienda.html">Tienda</a></li>
+          <li><a href="colaboradores.html">Colaboradores</a></li>
+          <li><a href="soporte.html" aria-current="page">Soporte</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero--pagina">
+      <div class="contenedor">
+        <h1>Centro de <em>Soporte</em></h1>
+        <p>¿Algo no funciona o tienes una duda? Cuéntanos y te responderemos lo antes posible.</p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor soporte">
+
+        <div>
+          <h2>Enviar una solicitud</h2>
+
+          <!-- Se muestra al enviar el formulario (usa :target, sin JavaScript) -->
+          <p class="aviso" id="enviado" role="status">✅ ¡Gracias! Hemos recibido tu solicitud y te responderemos en un máximo de 24 horas.</p>
+
+          <!--
+            Formulario de demostración: valida los datos con HTML5 y muestra el aviso de
+            confirmación. Para que realmente envíe los datos hace falta un servidor.
+          -->
+          <form class="formulario" action="soporte.html#enviado" method="get">
+            <div class="campo">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required autocomplete="name">
+            </div>
+
+            <div class="campo">
+              <label for="correo">Correo electrónico</label>
+              <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com" required autocomplete="email">
+            </div>
+
+            <div class="campo">
+              <label for="tipo">Tipo de solicitud</label>
+              <select id="tipo" name="tipo" required>
+                <option value="" disabled selected>Selecciona una opción</option>
+                <option>Problema con una compra</option>
+                <option>Problema técnico con un juego</option>
+                <option>Reembolso</option>
+                <option>Cuenta y contraseña</option>
+                <option>Sugerencia</option>
+                <option>Otro</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="pedido">Número de pedido <small>(opcional)</small></label>
+              <input type="text" id="pedido" name="pedido" placeholder="Ej. NG-123456">
+            </div>
+
+            <div class="campo">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Describe tu problema con el mayor detalle posible…" minlength="10" required></textarea>
+            </div>
+
+            <button class="boton" type="submit">Enviar solicitud</button>
+          </form>
+        </div>
+
+        <div class="faq">
+          <h2>Preguntas frecuentes</h2>
+
+          <details>
+            <summary>¿Cuánto tardan en responder?</summary>
+            <p>Respondemos todas las solicitudes en un máximo de 24 horas hábiles.</p>
+          </details>
+          <details>
+            <summary>¿Puedo pedir un reembolso?</summary>
+            <p>Sí, dentro de los 14 días posteriores a la compra y con menos de 2 horas de juego.</p>
+          </details>
+          <details>
+            <summary>No puedo descargar mi juego</summary>
+            <p>Revisa tu conexión y espacio disponible. Si el problema continúa, envíanos tu número de pedido.</p>
+          </details>
+          <details>
+            <summary>Olvidé mi contraseña</summary>
+            <p>Selecciona “Cuenta y contraseña” en el formulario y te ayudaremos a recuperarla.</p>
+          </details>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p><strong>Nébula Games</strong> — Tu próxima aventura empieza aquí.</p>
+      <p>Sitio de demostración · Todos los juegos y personas son ficticios.</p>
+      <p>&copy; 2026 Nébula Games</p>
+    </div>
+  </footer>
+
+</body>
+</html>
