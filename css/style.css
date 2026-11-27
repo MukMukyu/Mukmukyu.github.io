@@ -1,12 +1,37 @@
 /* Nébula Games — hoja de estilos compartida
    Paleta: #000000 · #502F4C · #70587C · #C8B8DB · #F9F4F5 */
 
+@font-face {
+  font-family: "AldotheApache";
+  src: url("../assets/fonts/AldotheApache.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Nunuk";
+  src: url("../assets/fonts/nunuk.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Blackout";
+  src: url("../assets/fonts/Gabato.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
 :root {
-  --negro: #000;
-  --ciruela: #502f4c;
-  --violeta: #70587c;
-  --lavanda: #c8b8db;
-  --perla: #f9f4f5;
+  /* ----- COLORES ----- */
+  --color1: #000;       /*Color primario*/
+  --color2: #ffff00;    /*Color secundario*/
+  --color3: #ff00ff;    /*Color acompañante*/
+  --color4: #00ffff;    /*Color acompañante*/
+  --color5: #fff;    /*Color terciario*/
+  
+  /* ----- TIPOGRAFÍAS ----- */
+  --tipografia_base: "AldotheApache", sans-serif;
+  --tipografia_titulos: "Nunuk", sans-serif;
+  --tipografia_header: "Blackout", sans-serif;
 }
 
 /* ---------- Base ---------- */
@@ -16,20 +41,25 @@
 
 body {
   margin: 0;
-  font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  font-family: var(--tipografia_base);
   line-height: 1.6;
-  color: var(--perla);
-  background: var(--negro);
+  color: var(--color5);
+  background: var(--color1);
 }
 
 a {
-  color: var(--lavanda);
+  color: var(--color4);
 }
 
-h1, h2, h3 {
+h1 {
+  font-family: var(--tipografia_header);
+  text-transform: uppercase;
+}
+
+h2, h3 {
   line-height: 1.2;
   margin: 0 0 0.5em;
-  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  font-family: var(--tipografia_titulos);
 }
 
 p {
@@ -46,12 +76,12 @@ p {
 }
 
 .seccion--clara {
-  background: var(--perla);
-  color: var(--negro);
+  background: var(--color5);
+  color: var(--color1);
 }
 
-.seccion--ciruela {
-  background: var(--ciruela);
+.seccion--color2 {
+  background: var(--color2);
 }
 
 .titulo-seccion {
@@ -62,11 +92,11 @@ p {
   max-width: 60ch;
   margin: 0 auto 2.5rem;
   text-align: center;
-  color: var(--lavanda);
+  color: var(--color4);
 }
 
 .seccion--clara .subtitulo-seccion {
-  color: var(--violeta);
+  color: var(--color3);
 }
 
 /* ---------- Cabecera ---------- */
@@ -74,8 +104,8 @@ p {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--negro);
-  border-bottom: 2px solid var(--ciruela);
+  background: var(--color1);
+  border-bottom: 2px solid var(--color2);
 }
 
 .cabecera .contenedor {
@@ -92,7 +122,7 @@ p {
   gap: 0.6rem;
   font-size: 1.35rem;
   font-weight: 800;
-  color: var(--perla);
+  color: var(--color5);
   text-decoration: none;
 }
 
@@ -101,11 +131,11 @@ p {
   place-items: center;
   width: 2.1rem;
   height: 2.1rem;
-  background: var(--violeta);
+  background: var(--color3);
 }
 
 .logo__texto span {
-  color: var(--lavanda);
+  color: var(--color4);
 }
 
 .nav ul {
@@ -119,27 +149,27 @@ p {
 .nav a {
   display: block;
   padding: 0.45rem 1rem;
-  color: var(--perla);
+  color: var(--color5);
   text-decoration: none;
   font-weight: 600;
 }
 
 .nav a:hover {
-  background: var(--violeta);
+  background: var(--color3);
 }
 
 .nav a[aria-current="page"] {
-  background: var(--lavanda);
-  color: var(--negro);
+  background: var(--color4);
+  color: var(--color1);
 }
 
 /* ---------- Botones ---------- */
 .boton {
   display: inline-block;
   padding: 0.75rem 1.6rem;
-  border: 2px solid var(--lavanda);
-  background: var(--lavanda);
-  color: var(--negro);
+  border: 2px solid var(--color4);
+  background: var(--color4);
+  color: var(--color1);
   font: inherit;
   font-weight: 700;
   text-decoration: none;
@@ -147,19 +177,19 @@ p {
 }
 
 .boton:hover {
-  background: var(--perla);
-  border-color: var(--perla);
+  background: var(--color5);
+  border-color: var(--color5);
 }
 
 .boton--borde {
   background: none;
-  color: var(--lavanda);
+  color: var(--color4);
 }
 
 .boton--borde:hover {
-  background: var(--lavanda);
-  border-color: var(--lavanda);
-  color: var(--negro);
+  background: var(--color4);
+  border-color: var(--color4);
+  color: var(--color1);
 }
 
 .boton--chico {
@@ -167,31 +197,31 @@ p {
   font-size: 0.9rem;
 }
 
-/* ---------- Hero ---------- */
+/* ---------- HEADER ---------- */
 .hero {
   padding: 5rem 0 4.5rem;
   text-align: center;
-  background: var(--ciruela);
+  background: var(--color3);
 }
 
 .hero--pagina {
-  padding: 3.5rem 0 3rem;
+  padding: 3rem 0 2.5rem;
 }
 
 .hero h1 {
-  font-size: 3.4rem;
+  font-size: 5rem;
 }
 
 .hero h1 em {
   font-style: normal;
-  color: var(--lavanda);
+  color: var(--color4);
 }
 
 .hero p {
   max-width: 55ch;
   margin-inline: auto;
   font-size: 1.1rem;
-  color: var(--lavanda);
+  color: var(--color4);
 }
 
 .hero__acciones {
@@ -216,14 +246,14 @@ p {
 .juego,
 .formulario,
 .faq details {
-  border: 2px solid var(--violeta);
-  background: var(--ciruela);
+  border: 2px solid var(--color3);
+  background: var(--color2);
 }
 
 .tarjeta:hover,
 .juego:hover {
-  background: var(--violeta);
-  border-color: var(--lavanda);
+  background: var(--color3);
+  border-color: var(--color4);
 }
 
 .tarjeta {
@@ -236,17 +266,20 @@ p {
 
 .seccion--clara .tarjeta {
   background: #fff;
-  border-color: var(--lavanda);
-  color: var(--ciruela);
+  border-color: var(--color4);
+  color: var(--color2);
 }
 
 .seccion--clara .tarjeta:hover {
-  background: var(--lavanda);
-  border-color: var(--ciruela);
+  background: var(--color4);
+  border-color: var(--color2);
 }
 
-.tarjeta__emoji {
+.tarjeta_imagen {
   font-size: 2rem;
+}
+.tarjeta_imagen img {
+  width: 300px;
 }
 
 /* ---------- Inicio ---------- */
@@ -260,7 +293,7 @@ p {
 .cifras strong {
   display: block;
   font-size: 2.4rem;
-  color: var(--lavanda);
+  color: var(--color4);
 }
 
 .dos-columnas {
@@ -274,8 +307,8 @@ p {
   display: grid;
   place-items: center;
   min-height: 260px;
-  background: var(--ciruela);
-  border: 2px solid var(--violeta);
+  background: var(--color2);
+  border: 2px solid var(--color3);
   font-size: 6rem;
 }
 
@@ -283,6 +316,7 @@ p {
 .juego {
   display: flex;
   flex-direction: column;
+    overflow: hidden;        /* importante: redondea la imagen de arriba */
 }
 
 .juego__portada {
@@ -290,12 +324,22 @@ p {
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 3;
-  background: var(--violeta);
+  background: var(--color3);
   font-size: 4rem;
+  width: 100%;
+  height: 200px;           /* altura fija que NO varía con la imagen */
+  overflow: hidden;
+}
+
+.juego__portada img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       /* la clave: recorta para cubrir, sin deformar */
+  display: block;          /* evita un espacio en blanco debajo */
 }
 
 .juego:nth-child(even) .juego__portada {
-  background: var(--negro);
+  background: var(--color1);
 }
 
 .etiqueta {
@@ -303,8 +347,8 @@ p {
   top: 0.75rem;
   left: 0.75rem;
   padding: 0.15rem 0.7rem;
-  background: var(--negro);
-  color: var(--lavanda);
+  background: var(--color1);
+  color: var(--color4);
   font-size: 0.78rem;
   font-weight: 700;
 }
@@ -312,8 +356,8 @@ p {
 .etiqueta--oferta {
   left: auto;
   right: 0.75rem;
-  background: var(--perla);
-  color: var(--ciruela);
+  background: var(--color1);
+  color: var(--color2);
 }
 
 .juego__info {
@@ -326,12 +370,13 @@ p {
 .juego__info h3 {
   margin-bottom: 0.2rem;
   font-size: 1.1rem;
+  color: var(--color1);
 }
 
 .juego__info p {
   flex: 1;
   font-size: 0.92rem;
-  color: var(--lavanda);
+  color: var(--color1);
 }
 
 .juego__pie {
@@ -344,18 +389,21 @@ p {
 .precio {
   font-size: 1.25rem;
   font-weight: 800;
+  color: var(--color1);
 }
 
 .precio s {
   margin-right: 0.35rem;
   font-size: 0.85rem;
   font-weight: 400;
-  color: var(--lavanda);
+  color: var(--color4);
+  color: var(--color1);
 }
 
 /* ---------- Colaboradores ---------- */
 .persona {
   text-align: center;
+  background: var(--color1);
 }
 
 .persona__avatar {
@@ -364,8 +412,8 @@ p {
   width: 92px;
   height: 92px;
   margin: 0 auto 1rem;
-  border: 3px solid var(--lavanda);
-  background: var(--violeta);
+  border: 3px solid var(--color4);
+  background: var(--color3);
   font-size: 1.9rem;
   font-weight: 800;
 }
@@ -374,7 +422,7 @@ p {
   font-size: 0.9rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--lavanda);
+  color: var(--color4);
 }
 
 /* ---------- Soporte ---------- */
@@ -401,7 +449,7 @@ p {
 
 .campo small {
   font-weight: 400;
-  color: var(--lavanda);
+  color: var(--color4);
 }
 
 .campo input,
@@ -409,9 +457,9 @@ p {
 .campo textarea {
   width: 100%;
   padding: 0.7rem 0.9rem;
-  border: 2px solid var(--violeta);
-  background: var(--negro);
-  color: var(--perla);
+  border: 2px solid var(--color3);
+  background: var(--color1);
+  color: var(--color5);
   font: inherit;
 }
 
@@ -424,7 +472,7 @@ p {
 .campo select:focus,
 .campo textarea:focus {
   outline: none;
-  border-color: var(--lavanda);
+  border-color: var(--color4);
 }
 
 .campo input:user-invalid,
@@ -437,9 +485,9 @@ p {
   display: none;
   margin-bottom: 1.5rem;
   padding: 1rem 1.25rem;
-  border-left: 5px solid var(--ciruela);
-  background: var(--lavanda);
-  color: var(--negro);
+  border-left: 5px solid var(--color2);
+  background: var(--color4);
+  color: var(--color1);
   font-weight: 600;
 }
 
@@ -460,21 +508,21 @@ p {
 
 .faq summary:hover,
 .faq details[open] summary {
-  color: var(--lavanda);
+  color: var(--color4);
 }
 
 .faq details p {
   margin: 0;
   padding: 0 1.1rem 1rem;
-  color: var(--lavanda);
+  color: var(--color4);
 }
 
 /* ---------- Pie ---------- */
 .pie {
   padding: 2.5rem 0 2rem;
-  border-top: 2px solid var(--ciruela);
+  border-top: 2px solid var(--color2);
   text-align: center;
-  color: var(--lavanda);
+  color: var(--color4);
   font-size: 0.92rem;
 }
 
